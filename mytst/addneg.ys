@@ -1,0 +1,60 @@
+.pos 0
+
+        irmovq $0, %rax
+        irmovq nums, %rsi
+
+        mrmovq 0(%rsi), %rdx
+        nop
+        andq %rdx, %rdx
+        irmovq $0, %rcx
+        cmovl %rdx, %rcx
+        addq %rcx, %rax
+
+        mrmovq 8(%rsi), %rdx
+        nop
+        andq %rdx, %rdx
+        irmovq $0, %rcx
+        cmovl %rdx, %rcx
+        addq %rcx, %rax
+
+        mrmovq 16(%rsi), %rdx
+        nop
+        andq %rdx, %rdx
+        irmovq $0, %rcx
+        cmovl %rdx, %rcx
+        addq %rcx, %rax
+
+        mrmovq 24(%rsi), %rdx
+        nop
+        andq %rdx, %rdx
+        irmovq $0, %rcx
+        cmovl %rdx, %rcx
+        addq %rcx, %rax
+
+        mrmovq 32(%rsi), %rdx
+        nop
+        andq %rdx, %rdx
+        irmovq $0, %rcx
+        cmovl %rdx, %rcx
+        addq %rcx, %rax
+
+        mrmovq 40(%rsi), %rdx
+        nop
+        andq %rdx, %rdx
+        irmovq $0, %rcx
+        cmovl %rdx, %rcx
+        addq %rcx, %rax
+
+        irmovq result, %rsi
+        rmmovq %rax, 0(%rsi)
+
+        halt
+
+        .align 8
+result: .quad 0
+nums:   .quad 11
+        .quad -23
+        .quad 0
+        .quad 15
+        .quad -3
+        .quad -4

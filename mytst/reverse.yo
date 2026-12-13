@@ -1,0 +1,85 @@
+0x000:                      | 	.pos 0
+                            | 	#TODO
+                            |         # Initialize %rsp to stack (an address).
+                            | 	#
+                            |         # By convention, the first two parameters are passed
+                            |         # in %rdi and %rsi.
+                            |         # Initialize %rdi to list.
+                            |         # Initialize %rsi to mem[count].
+                            |         #
+                            |         # Call your function and halt after returning from function.
+                            | 	# You should see in the final dump that the list is reversed.
+                            | 
+0x000: 30f40003000000000000 | 	irmovq stack, %rsp
+0x00a: 30f70802000000000000 | 	irmovq list, %rdi
+0x014: 506f0002000000000000 | 	mrmovq count, %rsi
+                            | 
+0x01e: 802800000000000000   | 	call reverse
+0x027: 00                   | 	halt
+                            | 
+0x028:                      | reverse:#reverse(list, count)
+                            | 	# %rdi is list: the address of the first element in the list
+                            |         # %rsi is count: the number of elements in the list	
+                            | 	#TODO
+                            | 	# calculate the address of the last number in the list
+                            | 	# using %rdi and %rsi and another register to store the result
+                            | 	# The expression is: %rdi + 8*%rsi - 8 but you'll need to do
+                            | 	# it without a multiply instruction since there isn't one
+                            | 	#
+                            | 	# Reverse first and last, second and second to last, etc.
+                            | 	# Use a loop.
+                            | 	# Return when done.
+                            | 
+0x028: 30fb0100000000000000 | 	irmovq $1, %r11
+0x032: 2061                 | 	rrmovq %rsi, %rcx
+0x034: 61b1                 | 	subq %r11, %rcx
+                            | 
+0x036: 30f00800000000000000 | 	irmovq $8, %rax
+0x040: 2078                 | 	rrmovq %rdi, %r8
+                            | 
+0x042:                      | add_loop:
+0x042: 6008                 | 	addq %rax, %r8
+0x044: 61b1                 | 	subq %r11, %rcx
+0x046: 744200000000000000   | 	jne add_loop
+                            | 
+                            | 
+0x04f:                      | reverse_loop:
+0x04f: 2079                 | 	rrmovq %rdi, %r9
+0x051: 208a                 | 	rrmovq %r8, %r10
+                            | 
+0x053: 50090000000000000000 | 	mrmovq (%r9), %rax
+0x05d: 503a0000000000000000 | 	mrmovq (%r10), %rbx
+                            | 
+0x067: 40390000000000000000 | 	rmmovq %rbx, (%r9)
+0x071: 400a0000000000000000 | 	rmmovq %rax, (%r10)
+                            | 
+0x07b: 30f00800000000000000 | 	irmovq $8, %rax
+0x085: 6007                 | 	addq %rax, %rdi
+0x087: 6108                 | 	subq %rax, %r8
+                            | 
+0x089: 2081                 | 	rrmovq %r8, %rcx
+0x08b: 6171                 | 	subq %rdi, %rcx
+0x08d: 729f00000000000000   | 	jl done 
+                            | 
+0x096: 704f00000000000000   | 	jmp reverse_loop
+                            | 
+0x09f:                      | done:
+0x09f: 90                   | 	ret
+                            | 
+                            | 
+                            | 	# The data
+0x200:                      | 	.pos 0x200
+0x200: 0b00000000000000     | count:	.quad 11
+0x208: 0500000000000000     | list:	.quad 5
+0x210: 0600000000000000     | 	.quad 6
+0x218: 0700000000000000     | 	.quad 7
+0x220: 0800000000000000     | 	.quad 8
+0x228: 0900000000000000     | 	.quad 9
+0x230: 0a00000000000000     | 	.quad 10
+0x238: 0b00000000000000     | 	.quad 11
+0x240: 0c00000000000000     | 	.quad 12
+0x248: 0d00000000000000     | 	.quad 13
+0x250: 0e00000000000000     | 	.quad 14
+0x258: 0f00000000000000     | 	.quad 15
+0x300:                      | 	.pos 0x300
+0x300: 0000000000000000     | stack:  .quad 0
